@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@theme {
+  --color-ivory: #f9f6f2; /* warm off-white page background */
+  --color-char: #151311; /* logo black, for headlines and dark sections */
+  --color-forest: #1f1712; /* warm espresso, second dark tone (same class name, new colour) */
+  --color-gold: #e8702a; /* MIGROS brand orange (buttons, accents) */
+  --color-ember: #b9490f; /* deeper orange for small text on light backgrounds */
+  --font-sans: var(--f-sans), Inter, sans-serif;
+  --font-serif: var(--f-serif), Georgia, serif;
+}
+body {
+  background: #f9f6f2;
+  color: #151311;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+::selection {
+  background: #e8702a;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.fb {
+  background: radial-gradient(
+    120% 90% at 20% 10%,
+    #7a3a14 0%,
+    #2a1a10 45%,
+    #0f0e0d 100%
+  );
+  min-height: 100%;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.ghost {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.35);
+  color: transparent;
+}
+/* small orange labels: darker on light sections, brand orange on dark ones */
+.text-gold {
+  color: #b9490f;
+}
+.bg-char .text-gold,
+.bg-forest .text-gold,
+.bg-\[\#111210\] .text-gold {
+  color: #e8702a;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 22s linear infinite;
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.mq {
+  animation: mq 30s linear infinite;
+  width: max-content;
+}
+.nolink a {
+  background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat;
+  transition: background-size 0.3s;
+}
+.nolink a:hover {
+  background-size: 100% 1px;
+}
+html {
+  scroll-behavior: smooth;
+}
