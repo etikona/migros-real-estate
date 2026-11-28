@@ -320,217 +320,224 @@ export default function Home({ locale }: { locale: "sq" | "en" }) {
       </header>
 
       {/* HERO */}
-      <section className="relative min-h-[100svh] overflow-hidden bg-char text-white">
-        <motion.div style={{ y: iy }} className="absolute inset-0 scale-110">
-          <motion.div
-            initial={{ scale: 1.15, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-            className="h-full w-full"
-          >
-            <Img
-              id={HERO}
-              alt="Modern home"
-              className="h-full w-full object-cover"
-            />
-          </motion.div>
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-char/90 via-char/40 to-char/60" />
-        <motion.div
-          style={{ y: gy }}
-          aria-hidden
-          className="ghost pointer-events-none absolute inset-x-0 top-[18%] select-none text-center font-serif text-[26vw] leading-none tracking-tight"
-        >
-          MIGROS
-        </motion.div>
-        <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-48 pt-36 lg:pb-52">
-          <p className={`${lbl} mb-4`}>Pristina · Kosovo</p>
-          <h1 className="max-w-4xl font-serif text-[clamp(2.6rem,7.5vw,6rem)] leading-[1.02]">
-            {words(t.h1a, 0.2)}
-            <br />
-            <em className="text-gold">{words(t.h1b, 0.5)}</em>
-          </h1>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.7 }}
-            className="mt-6 max-w-xl text-lg text-white/80"
-          >
-            {t.sub}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.15, duration: 0.7 }}
-            className="mt-8 flex flex-wrap gap-3"
-          >
-            <a
-              href="#properties"
-              className="group flex items-center gap-3 rounded-full bg-gold py-2 pl-6 pr-2 font-medium text-char"
+      <section className="relative bg-char text-white">
+        <div className="relative overflow-hidden">
+          <motion.div style={{ y: iy }} className="absolute inset-0 scale-110">
+            <motion.div
+              initial={{ scale: 1.15, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full w-full"
             >
-              {t.explore}
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-char text-white transition group-hover:translate-x-1">
-                <ArrowRight size={16} />
-              </span>
-            </a>
-            <a href={tel(PHONES[0])} className="glass rounded-full px-6 py-3.5">
-              {t.agent}
-            </a>
-          </motion.div>
-          {/* floating glass cards */}
-          <div className="absolute bottom-48 right-5 hidden w-72 gap-4 lg:grid xl:right-10">
-            {[
-              { k: t.sL, v: listings.length },
-              { k: t.sA, v: locations.length },
-            ].map((c, i) => (
-              <motion.div
-                key={i}
-                animate={{ y: [0, -9, 0] }}
-                transition={{
-                  duration: 5 + i,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="glass flex items-center justify-between rounded-3xl p-5"
-              >
-                <span className="text-sm text-white/80">{c.k}</span>
-                <span className="font-serif text-4xl">{c.v}</span>
-              </motion.div>
-            ))}
-          </div>
-          <svg
-            viewBox="0 0 100 100"
-            className="spin absolute right-[38%] top-40 hidden h-28 w-28 text-white/70 xl:block"
-            aria-hidden
-          >
-            <defs>
-              <path
-                id="c"
-                d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
+              <Img
+                id={HERO}
+                alt="Modern home"
+                className="h-full w-full object-cover"
               />
-            </defs>
-            <text fontSize="9" letterSpacing="3" fill="currentColor">
-              <textPath href="#c">MIGROS · REAL ESTATE · PRISTINA ·</textPath>
-            </text>
-            <path d="M50 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#B99A63" />
-          </svg>
-        </div>
-        {/* SEARCH */}
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setAp(f);
-            document
-              .getElementById("properties")
-              ?.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="glass absolute inset-x-4 bottom-8 z-10 mx-auto max-w-6xl rounded-[2rem] p-4 text-char"
-        >
-          <div className="grid gap-3 md:grid-cols-6">
-            <div
-              role="tablist"
-              className="flex rounded-full bg-white/85 p-1 md:col-span-1"
+            </motion.div>
+          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-t from-char/90 via-char/40 to-char/60" />
+          <motion.div
+            style={{ y: gy }}
+            aria-hidden
+            className="ghost pointer-events-none absolute inset-x-0 top-[18%] select-none text-center font-serif text-[26vw] leading-none tracking-tight"
+          >
+            MIGROS
+          </motion.div>
+          <div className="relative mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-end px-5 pb-14 pt-36 md:min-h-[100svh] md:pb-48 lg:pb-52">
+            <p className={`${lbl} mb-4`}>Pristina · Kosovo</p>
+            <h1 className="max-w-4xl font-serif text-[clamp(2.6rem,7.5vw,6rem)] leading-[1.02]">
+              {words(t.h1a, 0.2)}
+              <br />
+              <em className="text-gold">{words(t.h1b, 0.5)}</em>
+            </h1>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.7 }}
+              className="mt-6 max-w-xl text-lg text-white/80"
             >
-              {(["buy", "rent"] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  role="tab"
-                  aria-selected={f.mode === m}
-                  onClick={() => set("mode", m)}
-                  className={`flex-1 rounded-full py-2 text-sm transition ${f.mode === m ? "bg-char text-white" : ""}`}
+              {t.sub}
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.15, duration: 0.7 }}
+              className="mt-8 flex flex-wrap gap-3"
+            >
+              <a
+                href="#properties"
+                className="group flex items-center gap-3 rounded-full bg-gold py-2 pl-6 pr-2 font-medium text-char"
+              >
+                {t.explore}
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-char text-white transition group-hover:translate-x-1">
+                  <ArrowRight size={16} />
+                </span>
+              </a>
+              <a
+                href={tel(PHONES[0])}
+                className="glass rounded-full px-6 py-3.5"
+              >
+                {t.agent}
+              </a>
+            </motion.div>
+            {/* floating glass cards */}
+            <div className="absolute bottom-48 right-5 hidden w-72 gap-4 lg:grid xl:right-10">
+              {[
+                { k: t.sL, v: listings.length },
+                { k: t.sA, v: locations.length },
+              ].map((c, i) => (
+                <motion.div
+                  key={i}
+                  animate={{ y: [0, -9, 0] }}
+                  transition={{
+                    duration: 5 + i,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="glass flex items-center justify-between rounded-3xl p-5"
                 >
-                  {t[m]}
-                </button>
+                  <span className="text-sm text-white/80">{c.k}</span>
+                  <span className="font-serif text-4xl">{c.v}</span>
+                </motion.div>
               ))}
             </div>
-            <select
-              aria-label={t.loc}
-              value={f.loc}
-              onChange={(e) => set("loc", e.target.value)}
-              className={ctl}
+            <svg
+              viewBox="0 0 100 100"
+              className="spin absolute right-[38%] top-40 hidden h-28 w-28 text-white/70 xl:block"
+              aria-hidden
             >
-              <option value="">
-                {t.loc}: {t.any}
-              </option>
-              {locations.map((l) => (
-                <option key={l}>{l}</option>
-              ))}
-            </select>
-            <select
-              aria-label={t.type}
-              value={f.type}
-              onChange={(e) => set("type", e.target.value)}
-              className={ctl}
-            >
-              <option value="">
-                {t.type}: {t.any}
-              </option>
-              {(["apt", "house", "land"] as const).map((k) => (
-                <option key={k} value={k}>
-                  {t[k]}
-                </option>
-              ))}
-            </select>
-            <input
-              aria-label={t.min}
-              placeholder={t.min}
-              inputMode="numeric"
-              value={f.min}
-              onChange={(e) => set("min", e.target.value.replace(/\D/g, ""))}
-              className={ctl}
-            />
-            <input
-              aria-label={t.max}
-              placeholder={t.max}
-              inputMode="numeric"
-              value={f.max}
-              onChange={(e) => set("max", e.target.value.replace(/\D/g, ""))}
-              className={ctl}
-            />
-            <button className="flex items-center justify-center gap-2 rounded-full bg-char px-5 py-3 text-sm text-white transition hover:bg-forest">
-              <Search size={16} />
-              {t.search}
-            </button>
-          </div>
-          <div className="mt-3 flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => setAdv(!adv)}
-              className="flex items-center gap-2 text-xs text-white"
-            >
-              <SlidersHorizontal size={14} />
-              {t.more}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setF(init);
-                setAp(init);
-              }}
-              className="text-xs text-white underline"
-            >
-              {t.reset}
-            </button>
-          </div>
-          {adv && (
-            <div className="mt-3 grid gap-3 sm:grid-cols-3">
-              {(["beds", "baths", "size"] as const).map((k) => (
-                <input
-                  key={k}
-                  aria-label={t[k]}
-                  placeholder={t[k]}
-                  inputMode="numeric"
-                  value={f[k]}
-                  onChange={(e) => set(k, e.target.value.replace(/\D/g, ""))}
-                  className={ctl}
+              <defs>
+                <path
+                  id="c"
+                  d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
                 />
-              ))}
-            </div>
-          )}
-        </form>
-      </section>
+              </defs>
+              <text fontSize="9" letterSpacing="3" fill="currentColor">
+                <textPath href="#c">MIGROS · REAL ESTATE · PRISTINA ·</textPath>
+              </text>
+              <path d="M50 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#E8702A" />
+            </svg>
+          </div>
+        </div>
 
+        {/* SEARCH — below the hero on mobile, floating over it from md up */}
+        <div className="relative z-10 bg-char px-4 py-6 md:absolute md:inset-x-4 md:bottom-8 md:mx-auto md:max-w-6xl md:bg-transparent md:p-0">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              setAp(f);
+              document
+                .getElementById("properties")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="glass rounded-[2rem] p-4 text-char"
+          >
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
+              <div
+                role="tablist"
+                className="col-span-2 flex rounded-full bg-white/85 p-1 md:col-span-1"
+              >
+                {(["buy", "rent"] as const).map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    role="tab"
+                    aria-selected={f.mode === m}
+                    onClick={() => set("mode", m)}
+                    className={`flex-1 rounded-full py-2 text-sm transition ${f.mode === m ? "bg-char text-white" : ""}`}
+                  >
+                    {t[m]}
+                  </button>
+                ))}
+              </div>
+              <select
+                aria-label={t.loc}
+                value={f.loc}
+                onChange={(e) => set("loc", e.target.value)}
+                className={`${ctl} col-span-2 md:col-span-1`}
+              >
+                <option value="">
+                  {t.loc}: {t.any}
+                </option>
+                {locations.map((l) => (
+                  <option key={l}>{l}</option>
+                ))}
+              </select>
+              <select
+                aria-label={t.type}
+                value={f.type}
+                onChange={(e) => set("type", e.target.value)}
+                className={`${ctl} col-span-2 md:col-span-1`}
+              >
+                <option value="">
+                  {t.type}: {t.any}
+                </option>
+                {(["apt", "house", "land"] as const).map((k) => (
+                  <option key={k} value={k}>
+                    {t[k]}
+                  </option>
+                ))}
+              </select>
+              <input
+                aria-label={t.min}
+                placeholder={t.min}
+                inputMode="numeric"
+                value={f.min}
+                onChange={(e) => set("min", e.target.value.replace(/\D/g, ""))}
+                className={ctl}
+              />
+              <input
+                aria-label={t.max}
+                placeholder={t.max}
+                inputMode="numeric"
+                value={f.max}
+                onChange={(e) => set("max", e.target.value.replace(/\D/g, ""))}
+                className={ctl}
+              />
+              <button className="col-span-2 flex items-center justify-center gap-2 rounded-full bg-char px-5 py-3 text-sm text-white transition hover:bg-forest md:col-span-1">
+                <Search size={16} />
+                {t.search}
+              </button>
+            </div>
+            <div className="mt-3 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setAdv(!adv)}
+                className="flex items-center gap-2 text-xs text-white"
+              >
+                <SlidersHorizontal size={14} />
+                {t.more}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setF(init);
+                  setAp(init);
+                }}
+                className="text-xs text-white underline"
+              >
+                {t.reset}
+              </button>
+            </div>
+            {adv && (
+              <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                {(["beds", "baths", "size"] as const).map((k) => (
+                  <input
+                    key={k}
+                    aria-label={t[k]}
+                    placeholder={t[k]}
+                    inputMode="numeric"
+                    value={f[k]}
+                    onChange={(e) => set(k, e.target.value.replace(/\D/g, ""))}
+                    className={ctl}
+                  />
+                ))}
+              </div>
+            )}
+          </form>
+        </div>
+      </section>
       {/* MARQUEE */}
       <div className="overflow-hidden bg-forest py-4 text-ivory" aria-hidden>
         <div className="mq flex gap-12 font-serif text-2xl">
@@ -544,134 +551,6 @@ export default function Home({ locale }: { locale: "sq" | "en" }) {
           )}
         </div>
       </div>
-
-      {/* FEATURED */}
-      <section
-        id="properties"
-        className="mx-auto max-w-7xl px-5 py-24 lg:py-32"
-      >
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className={lbl}>{t.featK}</p>
-            <h2 className="mt-3 max-w-2xl font-serif text-[clamp(2.2rem,5vw,3.8rem)] leading-tight">
-              {t.featT}
-            </h2>
-            <p className="mt-3 max-w-lg text-char/60">{t.featD}</p>
-          </div>
-          <div className="flex gap-2">
-            <button
-              aria-label="Prev"
-              onClick={() =>
-                rail.current?.scrollBy({ left: -420, behavior: "smooth" })
-              }
-              className="grid h-12 w-12 place-items-center rounded-full border border-char/20 transition hover:bg-char hover:text-white"
-            >
-              <ArrowLeft size={18} />
-            </button>
-            <button
-              aria-label="Next"
-              onClick={() =>
-                rail.current?.scrollBy({ left: 420, behavior: "smooth" })
-              }
-              className="grid h-12 w-12 place-items-center rounded-full border border-char/20 transition hover:bg-char hover:text-white"
-            >
-              <ArrowRight size={18} />
-            </button>
-          </div>
-        </Reveal>
-        {res.length === 0 ? (
-          <p className="mt-12 rounded-3xl bg-white p-10 text-center">
-            {t.none}
-          </p>
-        ) : (
-          <div
-            ref={rail}
-            className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6 [scrollbar-width:none]"
-          >
-            {res.map((l, i) => (
-              <motion.article
-                key={l.id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.7,
-                  delay: i * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="group w-[82vw] shrink-0 snap-start overflow-hidden rounded-[2rem] border border-char/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:w-[380px]"
-              >
-                <button
-                  onClick={() => {
-                    setOpen(l);
-                    setGi(0);
-                  }}
-                  className="relative block aspect-[4/5] w-full overflow-hidden text-left"
-                  aria-label={`${t.details}: ${title(l)}`}
-                >
-                  <Img
-                    id={l.imgs[0]}
-                    alt={title(l)}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <span className="glass absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] uppercase tracking-widest text-white">
-                    {t.demo}
-                  </span>
-                  <span className="absolute right-4 top-4 rounded-full bg-char px-3 py-1 text-xs text-white">
-                    {l.mode === "buy" ? t.sale : t.forRent}
-                  </span>
-                </button>
-                <div className="p-6">
-                  <p className={lbl}>{t[l.type]}</p>
-                  <h3 className="mt-1 font-serif text-2xl">{title(l)}</h3>
-                  <p className="text-sm text-char/60">{l.loc}, Kosovë</p>
-                  <p className="mt-3 text-2xl">
-                    {eur(l.price)}
-                    <span className="text-sm text-char/50">
-                      {l.mode === "rent" ? t.mo : ""}
-                    </span>
-                  </p>
-                  <p className="mt-3 flex gap-5 text-sm text-char/70">
-                    <span className="flex items-center gap-1.5">
-                      <BedDouble size={15} />
-                      {l.beds}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Bath size={15} />
-                      {l.baths}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Ruler size={15} />
-                      {l.m2} m²
-                    </span>
-                  </p>
-                  <button
-                    onClick={() => {
-                      setOpen(l);
-                      setGi(0);
-                    }}
-                    className="mt-5 flex w-full items-center justify-between rounded-full border border-char/15 px-5 py-3 text-sm transition hover:bg-char hover:text-white"
-                  >
-                    {t.details}
-                    <ArrowUpRight size={16} />
-                  </button>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        )}
-        <div className="mt-8 text-center">
-          <button
-            onClick={() => {
-              setF(init);
-              setAp({ ...init, mode: ap.mode });
-            }}
-            className="rounded-full bg-char px-8 py-3.5 text-white transition hover:bg-forest"
-          >
-            {t.viewAll}
-          </button>
-        </div>
-      </section>
 
       {/* STATS */}
       <section className="bg-char px-5 py-24 text-ivory">
